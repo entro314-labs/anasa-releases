@@ -1,0 +1,19 @@
+name: Idea or question
+description: Suggest an improvement or ask how something works.
+labels: ['feedback']
+body:
+  - type: textarea
+    id: details
+    attributes:
+      label: What's on your mind?
+      description: For an idea, say what you are trying to do and where Anasa gets in the way.
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Anasa version
+      description: Optional. Shown in the About Anasa dialog.
+    validations:
+      required: false

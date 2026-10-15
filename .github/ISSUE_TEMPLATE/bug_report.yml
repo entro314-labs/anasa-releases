@@ -1,0 +1,83 @@
+name: Bug report
+description: Something in Anasa doesn't work the way it should.
+labels: ['bug', 'triage']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Please update to the latest release first
+        (Settings → Updates, or your package manager) - the bug may already be fixed.
+
+        Security problems don't belong here: report them privately (see SECURITY.md).
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open a note with …
+        2. Press …
+        3. See …
+    validations:
+      required: false
+
+  - type: input
+    id: version
+    attributes:
+      label: Anasa version
+      description: Shown in the About Anasa dialog.
+      placeholder: 1.0.0
+    validations:
+      required: true
+
+  - type: input
+    id: os
+    attributes:
+      label: Operating system and version
+      placeholder: macOS 26.1 (Apple silicon) / Windows 11 24H2 / Fedora 43 (GNOME, Wayland)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: install-method
+    attributes:
+      label: How did you install Anasa?
+      options:
+        - macOS disk image (.dmg) from the website or GitHub
+        - Homebrew (brew install --cask)
+        - Windows installer (.exe, NSIS)
+        - winget
+        - Scoop
+        - AppImage
+        - Debian/Ubuntu package (.deb)
+        - Fedora/openSUSE package (.rpm)
+        - Flatpak
+        - AUR
+        - Other (say which in "What happened?")
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: |
+        Optional, but often the fastest way to a fix. Settings → Developer → "Reveal logs in file
+        manager" opens the folder; attach or paste the newest `anasa.log` (and `panic.log` after a
+        crash). The folder is:
+        - macOS: `~/Library/Application Support/com.entro314labs.anasa/logs`
+        - Windows: `%APPDATA%\com.entro314labs.anasa\logs`
+        - Linux: `~/.config/com.entro314labs.anasa/logs`
+
+        Logs can contain file and folder names from your vault - read them before you post.
+      render: text
+    validations:
+      required: false
