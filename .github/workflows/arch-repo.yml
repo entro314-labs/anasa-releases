@@ -1,0 +1,68 @@
+# Publishes a release into the [entro314] pacman repository
+# (https://repo.entro314.com, hosted by entro314-labs/pacman-repo): the Arch
+# install path that needs no AUR account and no AUR helper. tauri-release-kit's
+# arch-repo.yml repacks the released .deb into a signed package, checks it
+# installs with a real pacman, and pushes it.
+#
+# Called by release.yml after every published release. Dispatch it by hand to
+# publish a release that predates this workflow, or to retry a failed run:
+#   gh workflow run arch-repo.yml -f tag=vX.Y.Z
+# A version already in the repository is refused; republish one after a
+# packaging change by bumping the kit's pkgrel input.
+#
+# Secrets: ARCH_REPO_TOKEN (Contents: write on entro314-labs/pacman-repo) and
+# the LINUX_GPG_* key whose public half is pacman-repo's entro314.asc.
+name: Pacman repo
+
+on:
+  workflow_call:
+    inputs:
+      tag:
+        description: 'Release tag to publish (vX.Y.Z)'
+        required: true
+        type: string
+    secrets:
+      ARCH_REPO_TOKEN:
+        required: false
+      LINUX_GPG_PRIVATE_KEY:
+        required: false
+      LINUX_GPG_PASSPHRASE:
+        required: false
+      LINUX_GPG_KEY_ID:
+        required: false
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag to publish (vX.Y.Z)'
+        required: true
+        type: string
+
+permissions: {}
+
+concurrency:
+  group: arch-repo-${{ inputs.tag }}
+  cancel-in-progress: false
+
+jobs:
+  arch-repo:
+    # Pinned to a reviewed kit commit, like the release job.
+    uses: entro314-labs/tauri-release-kit/.github/workflows/arch-repo.yml@9d844684fc78fd1c7104f22f40839b2018680997
+    permissions:
+      contents: read
+    with:
+      tag: ${{ inputs.tag }}
+      pkgname: 'anasa'
+      pkgdesc: 'Local-first Markdown thinking and writing app'
+      url: 'https://anasa.md'
+      license: 'LicenseRef-proprietary'
+      maintainer: 'Dominikos Pritis <hey@myroomie.gr>'
+      # The AUR package of the same app, which provides 'anasa'.
+      conflicts: 'anasa-bin'
+      repo_name: 'entro314'
+      pages_repo: 'entro314-labs/pacman-repo'
+    # Only the secrets the kit workflow declares, never `inherit`.
+    secrets:
+      ARCH_REPO_TOKEN: ${{ secrets.ARCH_REPO_TOKEN }}
+      LINUX_GPG_PRIVATE_KEY: ${{ secrets.LINUX_GPG_PRIVATE_KEY }}
+      LINUX_GPG_PASSPHRASE: ${{ secrets.LINUX_GPG_PASSPHRASE }}
+      LINUX_GPG_KEY_ID: ${{ secrets.LINUX_GPG_KEY_ID }}
