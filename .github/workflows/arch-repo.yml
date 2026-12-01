@@ -46,7 +46,7 @@ concurrency:
 jobs:
   arch-repo:
     # Pinned to a reviewed kit commit, like the release job.
-    uses: entro314-labs/tauri-release-kit/.github/workflows/arch-repo.yml@9d844684fc78fd1c7104f22f40839b2018680997
+    uses: entro314-labs/tauri-release-kit/.github/workflows/arch-repo.yml@8fb99110b9eabc3223300a6bd15e001ce1b89a9e
     permissions:
       contents: read
     with:

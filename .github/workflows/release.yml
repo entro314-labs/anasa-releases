@@ -34,8 +34,8 @@ concurrency:
 jobs:
   release:
     # Pinned to a reviewed kit commit, never @main (it runs with contents: write and the signing
-    # secrets). 9d84468 = kit main 2026-12-01: source mode (source_repo + SOURCE_TOKEN or SOURCE_DEPLOY_KEY).
-    uses: entro314-labs/tauri-release-kit/.github/workflows/release.yml@9d844684fc78fd1c7104f22f40839b2018680997
+    # secrets). 8fb9911 = kit main 2026-12-01: source mode (source_repo + SOURCE_TOKEN or SOURCE_DEPLOY_KEY).
+    uses: entro314-labs/tauri-release-kit/.github/workflows/release.yml@8fb99110b9eabc3223300a6bd15e001ce1b89a9e
     # The ceiling for every job in the kit's workflow: a job asking for more fails the whole run
     # at start-up.
     permissions:
@@ -222,7 +222,7 @@ jobs:
     # Runs once the release is public, even when a later job inside it (winget, Scoop, the cask)
     # failed the call.
     if: ${{ !cancelled() && needs.release.outputs.published == 'true' }}
-    uses: entro314-labs/tauri-release-kit/.github/workflows/flatpak.yml@9d844684fc78fd1c7104f22f40839b2018680997
+    uses: entro314-labs/tauri-release-kit/.github/workflows/flatpak.yml@8fb99110b9eabc3223300a6bd15e001ce1b89a9e
     permissions:
       contents: write
     with:
@@ -254,7 +254,7 @@ jobs:
     # Runs once the release is public, even when a later job inside it (winget, Scoop, the cask)
     # failed the call.
     if: ${{ !cancelled() && needs.release.outputs.published == 'true' }}
-    uses: entro314-labs/tauri-release-kit/.github/workflows/linux-repos.yml@9d844684fc78fd1c7104f22f40839b2018680997
+    uses: entro314-labs/tauri-release-kit/.github/workflows/linux-repos.yml@8fb99110b9eabc3223300a6bd15e001ce1b89a9e
     permissions:
       contents: read
     with:
@@ -278,7 +278,7 @@ jobs:
     # Runs once the release is public, even when a later job inside it (winget, Scoop, the cask)
     # failed the call.
     if: ${{ !cancelled() && needs.release.outputs.published == 'true' }}
-    uses: entro314-labs/tauri-release-kit/.github/workflows/aur.yml@9d844684fc78fd1c7104f22f40839b2018680997
+    uses: entro314-labs/tauri-release-kit/.github/workflows/aur.yml@8fb99110b9eabc3223300a6bd15e001ce1b89a9e
     # The workflow-level `permissions: {}` is the ceiling for a called workflow that declares
     # none here, and aur.yml asks for `contents: read` - without this the whole run fails at
     # start-up (v1.0.0's tag push did).
