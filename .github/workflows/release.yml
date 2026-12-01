@@ -62,6 +62,10 @@ jobs:
       # HOMEBREW_TAP_TOKEN secret); an opt-in -alpha/-beta tag publishes the
       # channel-suffixed cask instead.
       product_name: 'anasa'
+      # The app requires macOS 26 (its Apple Intelligence library links FoundationModels), so the
+      # Mac legs build and smoke-test on macOS 26 runners; macOS 15 cannot launch the build.
+      macos_arm_runner: 'macos-26'
+      macos_intel_runner: 'macos-26-intel'
       homebrew_tap: 'entro314-labs/homebrew-tap'
       cask_desc: 'Local-first Markdown thinking and writing app'
       cask_homepage: 'https://anasa.md'
