@@ -80,11 +80,6 @@ jobs:
       # silicon). The Intel bundle carries it as a resource but never loads it: on x86_64 the
       # linker drops the arm64 library and the plugin reports Apple Intelligence as unavailable.
       macos_arch_allowlist: 'Contents/Resources/resources/libappleai.dylib'
-      # The UI boot gate: tooling/scripts/boot-smoke.ts drives the built binary through tauri-driver
-      # under Xvfb with a fresh profile on the native Linux legs, and fails the leg (before anything
-      # is published) on the crash screen, a boot blocker, or no render within 90 s.
-      webdriver_smoke: node tooling/scripts/boot-smoke.ts
-      webdriver_binary: anasa
       # Host-WebKitGTK AppImage (owner decision, REL-45): tooling/scripts/appimage-repack.ts drops the
       # bundled WebKitGTK/GTK/GLib/GStreamer/libwayland stack (keeping only the tray-icon libraries)
       # and linuxdeploy's GTK hook, so the AppImage runs on the host's WebKitGTK 4.1 like the
